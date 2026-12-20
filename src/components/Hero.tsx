@@ -16,8 +16,8 @@ export default function Hero() {
       <div
         className="absolute inset-0 -z-10"
         style={{
-          WebkitMaskImage: 'linear-gradient(to bottom, #000 55%, transparent 100%)',
-          maskImage: 'linear-gradient(to bottom, #000 55%, transparent 100%)',
+          WebkitMaskImage: 'linear-gradient(to bottom, #000 82%, transparent 100%)',
+          maskImage: 'linear-gradient(to bottom, #000 82%, transparent 100%)',
         }}
       >
         <Image
@@ -35,8 +35,6 @@ export default function Hero() {
           sizes="100vw"
           className="only-light object-cover"
         />
-        {/* Scrim so white text stays readable on any photo */}
-        <div className="absolute inset-0 bg-[radial-gradient(90%_70%_at_50%_45%,rgba(28,27,26,0.5),rgba(28,27,26,0.78))]" />
         <div className="hero-fade absolute inset-0" />
       </div>
 
@@ -46,13 +44,13 @@ export default function Hero() {
           Custom PCs, setups and sim rigs in Cambridge, ON
         </span>
 
-        <h1 className="display enter enter-1 mt-7 max-w-4xl text-white [text-shadow:0_2px_30px_rgba(0,0,0,0.35)]">
+        <h1 className="display enter enter-1 mt-7 max-w-4xl text-white [text-shadow:0_2px_24px_rgba(0,0,0,0.55),0_1px_3px_rgba(0,0,0,0.35)]">
           Quality. Performance.
           <br />
-          <span className="bg-gradient-to-b from-white to-[#f0b49a] bg-clip-text text-transparent">Aesthetic.</span>
+          <span className="text-[#ffd2bd]">Aesthetic.</span>
         </h1>
 
-        <p className="enter enter-2 mt-6 max-w-2xl text-[clamp(1.05rem,0.98rem+0.4vw,1.25rem)] leading-relaxed text-white/85 [text-shadow:0_1px_14px_rgba(0,0,0,0.55)]">
+        <p className="enter enter-2 mt-6 max-w-2xl text-[clamp(1.05rem,0.98rem+0.4vw,1.25rem)] font-medium leading-relaxed text-white [text-shadow:0_1px_12px_rgba(0,0,0,0.8),0_1px_2px_rgba(0,0,0,0.6)]">
           Custom PCs, gaming rigs and workstations built to perfection. Expert assembly, premium components and
           performance you can feel.
         </p>

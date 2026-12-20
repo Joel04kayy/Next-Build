@@ -3,9 +3,9 @@
 import { useTheme } from '@/contexts/ThemeContext'
 import { MoonIcon, SunIcon } from './icons'
 
-// Sun in dark mode, moon in light mode. Hovering lifts a glass bubble behind
-// the icon and gives it a little spin. Clicking passes the button's centre
-// so the new theme can ripple out from it.
+// Sun in dark mode, moon in light mode. Hovering morphs it into the other
+// icon as a preview. Clicking passes the button's centre so the new theme
+// can ripple out from it.
 export default function ThemeToggle({ className = '' }: { className?: string }) {
   const { theme, toggleTheme } = useTheme()
   const isLight = theme === 'light'

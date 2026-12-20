@@ -510,20 +510,6 @@ html[data-liquid="refract"] .liquid[style*="--lg-filter"] {
   transition: transform var(--dur-bouncy) var(--spring-bouncy), color 0.3s var(--ease-out);
 }
 
-/* Glass bubble that fades in behind the icon on hover */
-.theme-toggle::before {
-  content: "";
-  position: absolute;
-  inset: 2px;
-  z-index: -1;
-  border-radius: 999px;
-  background: var(--liquid-fill);
-  box-shadow: var(--liquid-shadow);
-  opacity: 0;
-  transform: scale(0.6);
-  transition: opacity 0.3s var(--ease-out), transform var(--dur-bouncy) var(--spring-bouncy);
-}
-
 .theme-icon {
   position: absolute;
   display: inline-flex;
@@ -536,11 +522,12 @@ html[data-liquid="refract"] .liquid[style*="--lg-filter"] {
 .theme-toggle[data-mode="light"] .theme-icon-moon { opacity: 1; transform: rotate(0deg) scale(1); }
 .theme-toggle[data-mode="light"] .theme-icon-sun { opacity: 0; transform: rotate(90deg) scale(0.5); }
 
+/* Hover previews the other theme: the sun turns into the moon and back */
 @media (hover: hover) and (pointer: fine) {
-  .theme-toggle:hover { color: var(--tint); }
-  .theme-toggle:hover::before { opacity: 1; transform: scale(1); }
-  .theme-toggle[data-mode="dark"]:hover .theme-icon-sun { transform: rotate(45deg) scale(1.12); }
-  .theme-toggle[data-mode="light"]:hover .theme-icon-moon { transform: rotate(-18deg) scale(1.12); }
+  .theme-toggle[data-mode="dark"]:hover .theme-icon-sun { opacity: 0; transform: rotate(90deg) scale(0.5); }
+  .theme-toggle[data-mode="dark"]:hover .theme-icon-moon { opacity: 1; transform: rotate(0deg) scale(1); }
+  .theme-toggle[data-mode="light"]:hover .theme-icon-moon { opacity: 0; transform: rotate(-90deg) scale(0.5); }
+  .theme-toggle[data-mode="light"]:hover .theme-icon-sun { opacity: 1; transform: rotate(0deg) scale(1); }
 }
 
 /* Theme switch: the new theme is revealed by a growing circle (see
@@ -791,14 +778,14 @@ html[data-scrolled="true"] .nav-shell { transform: scale(0.94) translateY(-4px);
 
 /* Dark mode: fade the hero photo into neutral grey, not the photo's warm tones */
 .hero-fade {
-  background: linear-gradient(to bottom, transparent 45%, rgba(31, 30, 29, 0.55) 72%, #1f1e1d 100%);
+  background: linear-gradient(to bottom, transparent 78%, rgba(31, 30, 29, 0.6) 92%, #1f1e1d 100%);
 }
 /* Hero stats: smoky glass in dark mode, frosted cream glass in light mode */
 :root:not([data-theme="light"]) .hero-stats { background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)), rgba(24, 22, 20, 0.3); }
 :root[data-theme="light"] .hero-stats { background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.3)); }
 
 :root[data-theme="light"] .hero-fade {
-  background: linear-gradient(to bottom, transparent 50%, rgba(214, 211, 204, 0.5) 75%, #f4f3ee 100%);
+  background: linear-gradient(to bottom, transparent 80%, rgba(214, 211, 204, 0.5) 93%, #f4f3ee 100%);
 }
 :root:not([data-theme="light"]) .only-light { display: none; }
 
