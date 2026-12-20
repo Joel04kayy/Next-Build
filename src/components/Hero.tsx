@@ -1,128 +1,90 @@
-'use client'
-
-import { useState, useEffect } from 'react'
 import Image from 'next/image'
-import LiquidGlassButton from './LiquidGlassButton'
-import { useTheme } from '@/contexts/ThemeContext'
+import { ArrowRightIcon } from './icons'
 
+const stats = [
+  { value: '50+', label: 'Computers built' },
+  { value: '5+', label: 'Years building' },
+  { value: '100%', label: 'Satisfaction rate' },
+]
+
+// Server component: both theme photos render, CSS shows the right one,
+// so there's no flash or layout shift when the theme loads.
 export default function Hero() {
-  const [currentImage, setCurrentImage] = useState(0)
-  const [isClient, setIsClient] = useState(false)
-  const { theme } = useTheme()
-  
-  // Different images for light and dark mode
-  const lightModeImage = '/images/hero/LightLandingPic.jpg'
-  const darkModeImage = '/images/hero/DarkLandingPic.jpeg'
+  return (
+    <section id="home" className="relative isolate flex min-h-[100svh] flex-col overflow-hidden">
+      {/* Masked at the bottom so the photo melts into the wallpaper instead of ending on a hard edge */}
+      <div
+        className="absolute inset-0 -z-10"
+        style={{
+          WebkitMaskImage: 'linear-gradient(to bottom, #000 55%, transparent 100%)',
+          maskImage: 'linear-gradient(to bottom, #000 55%, transparent 100%)',
+        }}
+      >
+        <Image
+          src="/images/hero/DarkLandingPic.jpeg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="only-dark object-cover"
+        />
+        <Image
+          src="/images/hero/LightLandingPic.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className="only-light object-cover"
+        />
+        {/* Scrim so white text stays readable on any photo */}
+        <div className="absolute inset-0 bg-[radial-gradient(90%_70%_at_50%_45%,rgba(28,27,26,0.5),rgba(28,27,26,0.78))]" />
+        <div className="hero-fade absolute inset-0" />
+      </div>
 
-  useEffect(() => {
-    setIsClient(true)
-  }, [])
+      <div className="on-photo mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-5 pb-10 pt-32 text-center">
+        <span className="chip chip-photo enter">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#e08a6a]" />
+          Custom PCs, setups and sim rigs in Cambridge, ON
+        </span>
 
-  useEffect(() => {
-    if (!isClient) return
+        <h1 className="display enter enter-1 mt-7 max-w-4xl text-white [text-shadow:0_2px_30px_rgba(0,0,0,0.35)]">
+          Quality. Performance.
+          <br />
+          <span className="bg-gradient-to-b from-white to-[#f0b49a] bg-clip-text text-transparent">Aesthetic.</span>
+        </h1>
 
-    // No need for image rotation since we have specific images for each theme
-    setCurrentImage(0)
-  }, [isClient, theme])
+        <p className="enter enter-2 mt-6 max-w-2xl text-[clamp(1.05rem,0.98rem+0.4vw,1.25rem)] leading-relaxed text-white/85 [text-shadow:0_1px_14px_rgba(0,0,0,0.55)]">
+          Custom PCs, gaming rigs and workstations built to perfection. Expert assembly, premium components and
+          performance you can feel.
+        </p>
 
-  // Use default image during SSR to prevent layout shift
-  // Default to dark mode image, will update on client hydration
-  const imageSrc = !isClient ? darkModeImage : (theme === 'light' ? lightModeImage : darkModeImage)
+        <div className="enter enter-3 mt-9 flex flex-col items-center gap-3 sm:flex-row">
+          <a href="#contact" className="btn btn-tint press min-w-[200px]">
+            Start your build
+            <ArrowRightIcon size={18} />
+          </a>
+          <a href="#gallery" className="btn liquid on-photo press min-w-[200px]">
+            View our builds
+          </a>
+        </div>
+      </div>
 
-      return (
-        <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-primary-50 dark:bg-black scroll-mt-24">
-          {/* Background Image */}
-          <div className="absolute inset-0 z-0">
-            <Image
-              src={imageSrc}
-              alt="Professional Computer Setup"
-              fill
-              className="object-cover"
-              priority
-            />
-            {/* Overlay for better text readability */}
-            <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-black/35 to-black/45"></div>
-          </div>
-          
-          {/* Content - Positioned on top of image */}
-          <div className="container-custom px-4 relative z-20 flex flex-col items-center justify-center min-h-screen">
-            <div className="max-w-5xl mx-auto text-center">
-              <h1 className="text-5xl md:text-7xl font-bold leading-tight text-primary-50 mb-12 tracking-wider text-center flex justify-center items-center">
-                <span className="bg-gradient-to-r from-white via-blue-100 to-purple-100 bg-clip-text text-transparent drop-shadow-2xl">
-                  Quality
-                </span>
-                <span className="mx-4 text-white/60">•</span>
-                <span className="bg-gradient-to-r from-blue-100 via-white to-purple-100 bg-clip-text text-transparent drop-shadow-2xl">
-                  Performance
-                </span>
-                <span className="mx-4 text-white/60">•</span>
-                <span className="bg-gradient-to-r from-purple-100 via-blue-100 to-white bg-clip-text text-transparent drop-shadow-2xl">
-                  Aesthetic
-                </span>
-              </h1>
-              <p className="text-xl text-primary-100 font-light leading-relaxed mb-16 max-w-3xl mx-auto">
-                Custom PCs, Gaming Rigs, and Workstations built to perfection.
-                Expert assembly, premium components, and unbeatable performance.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-8 justify-center">
-                <LiquidGlassButton variant="primary" href="#contact">
-                  Start Your Build
-                </LiquidGlassButton>
-                <LiquidGlassButton variant="secondary" href="#gallery">
-                  View Gallery
-                </LiquidGlassButton>
-              </div>
+      <div className="enter enter-4 relative mx-auto w-full max-w-4xl px-5 pb-16">
+        <dl className="hero-stats glass glass-frost glass-card grid grid-cols-3 overflow-hidden">
+          {stats.map((s, i) => (
+            <div
+              key={s.label}
+              className={`flex flex-col items-center justify-center px-3 py-6 sm:py-8 ${i > 0 ? 'border-l hairline' : ''}`}
+            >
+              <dt className="order-2 mt-1.5 text-center text-[0.8rem] font-medium text-label-2 sm:text-[0.95rem]">
+                {s.label}
+              </dt>
+              <dd className="order-1 text-[clamp(1.8rem,1.2rem+2.4vw,3rem)] font-bold tracking-[-0.04em] text-label">
+                {s.value}
+              </dd>
             </div>
-
-            {/* Stats */}
-            <div className="mt-32 grid grid-cols-1 md:grid-cols-3 gap-16 max-w-4xl mx-auto">
-              <div className="text-center relative overflow-hidden rounded-2xl p-8 group border-2 border-white/20">
-                {/* Liquid glass background */}
-                <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-white/10 to-white/5 backdrop-blur-xl"></div>
-                <div className="absolute inset-0 bg-gradient-to-tr from-accent-500/10 via-transparent to-accent-500/5"></div>
-                {/* Animated shimmer effect */}
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out"></div>
-                {/* Content */}
-                <div className="relative z-10">
-                  <div className="text-6xl font-light text-white mb-4 drop-shadow-lg">50+</div>
-                  <div className="text-white/90 text-lg font-light drop-shadow-md">Computers Built</div>
-                </div>
-              </div>
-              
-              <div className="text-center relative overflow-hidden rounded-2xl p-8 group border-2 border-white/20">
-                {/* Liquid glass background */}
-                <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-white/10 to-white/5 backdrop-blur-xl"></div>
-                <div className="absolute inset-0 bg-gradient-to-tr from-accent-500/10 via-transparent to-accent-500/5"></div>
-                {/* Animated shimmer effect */}
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out"></div>
-                {/* Content */}
-                <div className="relative z-10">
-                  <div className="text-6xl font-light text-white mb-4 drop-shadow-lg">5+</div>
-                  <div className="text-white/90 text-lg font-light drop-shadow-md">Years Experience</div>
-                </div>
-              </div>
-              
-              <div className="text-center relative overflow-hidden rounded-2xl p-8 group border-2 border-white/20">
-                {/* Liquid glass background */}
-                <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-white/10 to-white/5 backdrop-blur-xl"></div>
-                <div className="absolute inset-0 bg-gradient-to-tr from-accent-500/10 via-transparent to-accent-500/5"></div>
-                {/* Animated shimmer effect */}
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out"></div>
-                {/* Content */}
-                <div className="relative z-10">
-                  <div className="text-6xl font-light text-white mb-4 drop-shadow-lg">100%</div>
-                  <div className="text-white/90 text-lg font-light drop-shadow-md">Satisfaction Rate</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Scroll indicator */}
-          <div className="absolute bottom-12 left-1/2 transform -translate-x-1/2 z-20">
-            <div className="w-6 h-10 border-2 border-primary-50 rounded-full flex justify-center">
-              <div className="w-1 h-3 bg-primary-50 rounded-full mt-2 animate-bounce"></div>
-            </div>
-          </div>
-        </section>
-      )
+          ))}
+        </dl>
+      </div>
+    </section>
+  )
 }

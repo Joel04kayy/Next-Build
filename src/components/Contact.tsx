@@ -1,307 +1,193 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import emailjs from '@emailjs/browser'
-import AnimatedButton from './AnimatedButton'
+import SectionHeader from './SectionHeader'
+import { ArrowRightIcon, CheckIcon, ClockIcon, MailIcon, PhoneIcon, PinIcon } from './icons'
+import { PREFILL_CONTACT_EVENT, type PrefillDetail, contact } from '@/lib/ui'
+
+const emptyForm = { name: '', email: '', phone: '', service: '', budget: '', message: '' }
+
+const serviceOptions = ['Custom PCs', 'Setups', 'Sim Rigs', 'Repair & Upgrade', 'Not sure yet']
+const budgetOptions = ['Under $1,000', '$1,000 to $2,000', '$2,000 to $3,000', '$3,000 to $5,000', 'Over $5,000']
+
+type Status = 'idle' | 'sending' | 'sent' | 'error'
 
 export default function Contact() {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    service: '',
-    budget: '',
-    message: ''
-  })
+  const [form, setForm] = useState(emptyForm)
+  const [status, setStatus] = useState<Status>('idle')
 
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [isSubmitted, setIsSubmitted] = useState(false)
+  // Other sections (service cards, build sheet) can prefill the form
+  useEffect(() => {
+    const onPrefill = (e: Event) => {
+      const { service, message } = (e as CustomEvent<PrefillDetail>).detail ?? {}
+      setStatus('idle')
+      setForm((f) => ({
+        ...f,
+        service: service && serviceOptions.includes(service) ? service : f.service,
+        message: message && !f.message ? message : f.message,
+      }))
+    }
+    window.addEventListener(PREFILL_CONTACT_EVENT, onPrefill)
+    return () => window.removeEventListener(PREFILL_CONTACT_EVENT, onPrefill)
+  }, [])
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    })
+    setForm({ ...form, [e.target.name]: e.target.value })
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setIsSubmitting(true)
-    
+    setStatus('sending')
     try {
-      // Initialize EmailJS with your public key
       emailjs.init(process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || '')
-      
-      // Send email using EmailJS
       await emailjs.send(
         process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || '',
         process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || '',
         {
-          to_email: 'joel04kayy@gmail.com',
-          from_name: formData.name,
-          from_email: formData.email,
-          phone: formData.phone || 'Not provided',
-          service: formData.service || 'Not specified',
-          budget: formData.budget || 'Not specified',
-          message: formData.message,
-          subject: 'NextBuild - New Contact Form Submission'
+          to_email: contact.email,
+          from_name: form.name,
+          from_email: form.email,
+          phone: form.phone || 'Not provided',
+          service: form.service || 'Not specified',
+          budget: form.budget || 'Not specified',
+          message: form.message,
+          subject: 'NextBuild - New Contact Form Submission',
         }
       )
-
-      setIsSubmitted(true)
-      // Reset form after 5 seconds
-      setTimeout(() => {
-        setIsSubmitted(false)
-        setFormData({
-          name: '',
-          email: '',
-          phone: '',
-          service: '',
-          budget: '',
-          message: ''
-        })
-      }, 5000)
+      setStatus('sent')
+      setForm(emptyForm)
     } catch (error) {
       console.error('Error sending message:', error)
-      alert('Failed to send message. Please try again.')
-    } finally {
-      setIsSubmitting(false)
+      setStatus('error')
     }
   }
 
-  const contactInfo = [
-    {
-      icon: '📧',
-      title: 'Email',
-      details: 'joel04kayy@gmail.com',
-      description: 'Send us an email anytime'
-    },
-    {
-      icon: '📞',
-      title: 'Phone',
-      details: '+1 (226) 972-9634',
-      description: 'Call us during business hours'
-    },
-    {
-      icon: '📍',
-      title: 'Location',
-      details: 'Cambridge, ON, Canada',
-      description: 'Visit our workshop'
-    },
-    {
-      icon: '🕒',
-      title: 'Hours',
-      details: 'Mon-Fri: 9AM-6PM',
-      description: 'Weekend appointments available'
-    }
+  const info = [
+    { icon: MailIcon, title: 'Email', detail: contact.email, href: `mailto:${contact.email}` },
+    { icon: PhoneIcon, title: 'Phone', detail: contact.phone, href: contact.phoneHref },
+    { icon: PinIcon, title: 'Workshop', detail: contact.location },
+    { icon: ClockIcon, title: 'Hours', detail: contact.hours, note: 'Weekend appointments available' },
   ]
 
   return (
-        <section id="contact" className="section-padding relative overflow-hidden bg-gray-200 dark:bg-[#0a0a0a] scroll-mt-24">
-          {/* Light mode - Liquid glass background */}
-          <div className="absolute inset-0 bg-gradient-to-br from-white/30 via-white/40 to-white/30 backdrop-blur-lg dark:hidden"></div>
-          <div className="absolute inset-0 bg-gradient-to-tr from-accent-500/25 via-transparent to-accent-500/25 dark:hidden"></div>
-          <div className="absolute inset-0 bg-gradient-to-bl from-white/20 via-transparent to-white/20 dark:hidden"></div>
-          <div className="absolute inset-0 bg-gradient-to-tl from-accent-500/10 via-transparent to-accent-500/10 dark:hidden"></div>
-          {/* Light mode - Subtle pattern overlay */}
-          <div className="absolute inset-0 opacity-20 dark:hidden">
-            <div className="absolute top-0 left-0 w-32 h-32 bg-white/30 rounded-full -translate-x-16 -translate-y-16 blur-xl"></div>
-            <div className="absolute bottom-0 right-0 w-24 h-24 bg-accent-500/30 rounded-full translate-x-12 translate-y-12 blur-xl"></div>
-            <div className="absolute top-1/2 right-1/4 w-16 h-16 bg-white/20 rounded-full blur-lg"></div>
-          </div>
+    <section id="contact" className="relative px-5 py-24 sm:py-32">
+      <div className="mx-auto max-w-6xl">
+        <SectionHeader
+          eyebrow="Contact"
+          title="Let's build yours."
+          lead="Tell us what you're after and we'll come back with a free consultation and quote."
+        />
 
-          {/* Dark mode - Liquid glass background - exact same design as light mode */}
-          <div className="absolute inset-0 bg-gradient-to-br from-gray-800/60 via-gray-700/70 to-gray-800/60 backdrop-blur-lg hidden dark:block"></div>
-          <div className="absolute inset-0 bg-gradient-to-tr from-accent-500/40 via-transparent to-accent-500/40 hidden dark:block"></div>
-          <div className="absolute inset-0 bg-gradient-to-bl from-gray-600/50 via-transparent to-gray-600/50 hidden dark:block"></div>
-          <div className="absolute inset-0 bg-gradient-to-tl from-accent-500/20 via-transparent to-accent-500/20 hidden dark:block"></div>
-          {/* Dark mode - Subtle pattern overlay - exact same design as light mode */}
-          <div className="absolute inset-0 opacity-30 hidden dark:block">
-            <div className="absolute top-0 left-0 w-32 h-32 bg-gray-600/50 rounded-full -translate-x-16 -translate-y-16 blur-xl"></div>
-            <div className="absolute bottom-0 right-0 w-24 h-24 bg-accent-500/50 rounded-full translate-x-12 translate-y-12 blur-xl"></div>
-            <div className="absolute top-1/2 right-1/4 w-16 h-16 bg-gray-500/40 rounded-full blur-lg"></div>
-          </div>
-          {/* Content */}
-          <div className="relative z-10">
-      <div className="container-custom">
-        <div className="text-center mb-20">
-          <h2 className="text-5xl md:text-6xl font-bold text-gray-900 dark:text-white mb-8">
-            Get In <span className="gradient-text">Touch</span>
-          </h2>
-          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed">
-            Ready to start your custom build? Contact us for a free consultation and quote
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20">
-          {/* Contact Form */}
-          <div className="bg-gray-100 dark:bg-[#0a0a0a] rounded-3xl shadow-2xl p-12">
-            <h3 className="text-3xl font-bold text-gray-900 dark:text-white mb-8">Send us a message</h3>
-            
-            {isSubmitted ? (
-              <div className="text-center py-16">
-                <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
-                  <svg className="w-10 h-10 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                </div>
-                <h4 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4">Message Sent!</h4>
-                <p className="text-gray-600 dark:text-gray-300 text-lg">We'll get back to you within 24 hours.</p>
+        <div className="mt-14 grid gap-5 lg:grid-cols-[1.4fr_1fr]">
+          <div className="glass glass-card reveal p-6 sm:p-9">
+            {status === 'sent' ? (
+              <div className="sheet-in flex min-h-[440px] flex-col items-center justify-center text-center">
+                <span className="card-icon !h-16 !w-16 !rounded-full">
+                  <CheckIcon size={30} />
+                </span>
+                <h3 className="title-3 mt-6 text-label">Message sent</h3>
+                <p className="lead mt-2 max-w-sm">Thanks for reaching out. Expect a reply within 24 hours.</p>
+                <button type="button" className="btn liquid btn-glass press mt-8" onClick={() => setStatus('idle')}>
+                  Send another
+                </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-8">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div>
-                    <label htmlFor="name" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
-                      Full Name *
-                    </label>
-                    <input
-                      type="text"
-                      id="name"
-                      name="name"
-                      required
-                      value={formData.name}
-                      onChange={handleChange}
-                      className="w-full px-6 py-4 border border-gray-300 dark:border-gray-600 rounded-2xl focus:ring-2 focus:ring-primary-500 focus:border-transparent text-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
-                      placeholder="Your full name"
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
-                      Email Address *
-                    </label>
-                    <input
-                      type="email"
-                      id="email"
-                      name="email"
-                      required
-                      value={formData.email}
-                      onChange={handleChange}
-                      className="w-full px-6 py-4 border border-gray-300 dark:border-gray-600 rounded-2xl focus:ring-2 focus:ring-primary-500 focus:border-transparent text-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
-                      placeholder="your@email.com"
-                    />
-                  </div>
+              <form onSubmit={handleSubmit} className="grid gap-5">
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <label className="block">
+                    <span className="field-label">Full name *</span>
+                    <input name="name" required autoComplete="name" value={form.name} onChange={handleChange} className="field" placeholder="Your name" />
+                  </label>
+                  <label className="block">
+                    <span className="field-label">Email *</span>
+                    <input type="email" name="email" required autoComplete="email" value={form.email} onChange={handleChange} className="field" placeholder="you@email.com" />
+                  </label>
                 </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div>
-                    <label htmlFor="phone" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
-                      Phone Number
-                    </label>
-                    <input
-                      type="tel"
-                      id="phone"
-                      name="phone"
-                      value={formData.phone}
-                      onChange={handleChange}
-                      className="w-full px-6 py-4 border border-gray-300 dark:border-gray-600 rounded-2xl focus:ring-2 focus:ring-primary-500 focus:border-transparent text-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
-                      placeholder="(555) 123-4567"
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="service" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
-                      Service Needed
-                    </label>
-                    <select
-                      id="service"
-                      name="service"
-                      value={formData.service}
-                      onChange={handleChange}
-                      className="w-full px-6 py-4 border border-gray-300 dark:border-gray-600 rounded-2xl focus:ring-2 focus:ring-primary-500 focus:border-transparent text-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
-                    >
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <label className="block">
+                    <span className="field-label">Phone</span>
+                    <input type="tel" name="phone" autoComplete="tel" value={form.phone} onChange={handleChange} className="field" placeholder="(555) 123-4567" />
+                  </label>
+                  <label className="block">
+                    <span className="field-label">Service</span>
+                    <select name="service" value={form.service} onChange={handleChange} className="field">
                       <option value="">Select a service</option>
-                      <option value="gaming">Gaming PC</option>
-                      <option value="workstation">Workstation</option>
-                      <option value="custom">Custom Build</option>
-                      <option value="repair">Repair & Upgrade</option>
+                      {serviceOptions.map((s) => (
+                        <option key={s} value={s}>
+                          {s}
+                        </option>
+                      ))}
                     </select>
-                  </div>
-                </div>
-
-                <div>
-                  <label htmlFor="budget" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
-                    Budget Range
                   </label>
-                  <select
-                    id="budget"
-                    name="budget"
-                    value={formData.budget}
-                    onChange={handleChange}
-                    className="w-full px-6 py-4 border border-gray-300 dark:border-gray-600 rounded-2xl focus:ring-2 focus:ring-primary-500 focus:border-transparent text-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
-                  >
-                    <option value="">Select budget range</option>
-                    <option value="under-1000">Under $1,000</option>
-                    <option value="1000-2000">$1,000 - $2,000</option>
-                    <option value="2000-3000">$2,000 - $3,000</option>
-                    <option value="3000-5000">$3,000 - $5,000</option>
-                    <option value="over-5000">Over $5,000</option>
+                </div>
+                <label className="block">
+                  <span className="field-label">Budget</span>
+                  <select name="budget" value={form.budget} onChange={handleChange} className="field">
+                    <option value="">Select a budget range</option>
+                    {budgetOptions.map((b) => (
+                      <option key={b} value={b}>
+                        {b}
+                      </option>
+                    ))}
                   </select>
-                </div>
+                </label>
+                <label className="block">
+                  <span className="field-label">Message *</span>
+                  <textarea name="message" required rows={5} value={form.message} onChange={handleChange} className="field" placeholder="What will you use it for? Any parts or looks in mind?" />
+                </label>
 
-                <div>
-                  <label htmlFor="message" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
-                    Message *
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    required
-                    rows={5}
-                    value={formData.message}
-                    onChange={handleChange}
-                    className="w-full px-6 py-4 border border-gray-300 dark:border-gray-600 rounded-2xl focus:ring-2 focus:ring-primary-500 focus:border-transparent text-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
-                    placeholder="Tell us about your requirements..."
-                  />
-                </div>
+                {status === 'error' && (
+                  <p role="alert" className="text-center text-[0.95rem] font-medium text-[#ff6b6b]">
+                    That didn&apos;t send. Try again, or email {contact.email} directly.
+                  </p>
+                )}
 
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full text-lg py-4 px-6 bg-gray-900 dark:bg-white text-white dark:text-gray-900 font-bold rounded-2xl hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  {isSubmitting ? 'Sending...' : 'Send Message'}
+                <button type="submit" disabled={status === 'sending'} className="btn btn-tint press mt-1 w-full !min-h-[52px]">
+                  {status === 'sending' ? 'Sending...' : 'Send message'}
+                  {status !== 'sending' && <ArrowRightIcon size={18} />}
                 </button>
               </form>
             )}
           </div>
 
-          {/* Contact Information */}
-          <div className="space-y-12">
-            <div>
-              <h3 className="text-3xl font-bold text-gray-900 dark:text-white mb-8">Contact Information</h3>
-              <div className="space-y-8">
-                {contactInfo.map((info, index) => (
-                  <div key={index} className="flex items-start space-x-6">
-                    <div className="text-4xl">{info.icon}</div>
-                    <div>
-                      <h4 className="text-2xl font-semibold text-gray-900 dark:text-white mb-2">{info.title}</h4>
-                      <p className="text-primary-600 dark:text-primary-400 font-medium text-xl mb-2">{info.details}</p>
-                      <p className="text-gray-600 dark:text-gray-300 text-lg">{info.description}</p>
-                    </div>
+          <div className="grid content-start gap-4">
+            {info.map((item) => {
+              const body = (
+                <>
+                  <span className="card-icon">
+                    <item.icon size={22} />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-[0.82rem] font-semibold uppercase tracking-[0.06em] text-label-3">{item.title}</p>
+                    <p className="mt-0.5 truncate text-[1.05rem] font-semibold text-label">{item.detail}</p>
+                    {item.note && <p className="text-[0.9rem] text-label-2">{item.note}</p>}
                   </div>
-                ))}
-              </div>
-            </div>
+                </>
+              )
+              return item.href ? (
+                <a key={item.title} href={item.href} className="glass glass-card lift reveal flex items-center gap-4 p-5">
+                  {body}
+                </a>
+              ) : (
+                <div key={item.title} className="glass glass-card reveal flex items-center gap-4 p-5">
+                  {body}
+                </div>
+              )
+            })}
 
-            {/* Google Maps */}
-            <div className="rounded-3xl h-80 overflow-hidden shadow-2xl">
+            <div className="glass glass-card reveal overflow-hidden p-1.5">
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2916.1234567890123!2d-80.3144!3d43.3616!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f10.1!3m3!1m2!1s0x882b8b8b8b8b8b8b%3A0x1234567890abcdef!2sCambridge%2C%20ON!5e0!3m2!1sen!2sca!4v1234567890123!5m2!1sen!2sca"
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
-                allowFullScreen
+                src="https://www.google.com/maps?q=Cambridge,+Ontario,+Canada&z=12&output=embed"
+                className="block h-64 w-full rounded-[22px] border-0"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                title="Next Build Location - Cambridge, Ontario"
-                className="rounded-3xl"
-              ></iframe>
+                title="Map of Cambridge, Ontario"
+              />
             </div>
-
           </div>
         </div>
       </div>
-          </div>
     </section>
   )
 }

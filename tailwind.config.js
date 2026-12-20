@@ -35,7 +35,7 @@ module.exports = {
           }
         },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-system)'],
       },
       animation: {
         'fade-in': 'fadeIn 0.6s ease-out',
