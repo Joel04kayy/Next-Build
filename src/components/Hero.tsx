@@ -57,19 +57,19 @@ export default function Hero() {
           performance you can feel.
         </p>
 
-        <div className="enter enter-3 mt-9 flex flex-col items-center gap-3 sm:flex-row">
-          <a href="#contact" className="btn btn-tint press min-w-[200px]">
+        <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row">
+          <a href="#contact" className="btn btn-tint press enter enter-3 min-w-[200px]">
             Start your build
             <ArrowRightIcon size={18} />
           </a>
-          <a href="#gallery" className="btn liquid on-photo press min-w-[200px]">
+          <a href="#gallery" className="btn liquid on-photo press enter enter-3 min-w-[200px]">
             View our builds
           </a>
         </div>
       </div>
 
-      <div className="enter enter-4 relative mx-auto w-full max-w-4xl px-5 pb-16">
-        <dl className="hero-stats glass glass-frost glass-card grid grid-cols-3 overflow-hidden">
+      <div className="relative mx-auto w-full max-w-4xl px-5 pb-16">
+        <dl className="hero-stats glass liquid-panel glass-card enter enter-4 grid grid-cols-3 overflow-hidden">
           {stats.map((s, i) => (
             <div
               key={s.label}

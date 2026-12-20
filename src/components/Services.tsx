@@ -79,8 +79,9 @@ export default function Services() {
           lead="From gaming rigs to professional workstations, we build setups that go past what you expected."
         />
 
-        <div className="reveal mt-12 flex justify-center">
+        <div className="mt-12 flex justify-center">
           <Segmented
+            className="reveal"
             label="Services"
             items={services.map((s) => ({ id: s.id, label: s.title, shortLabel: s.id === 'repair' ? 'Repairs' : undefined }))}
             value={activeId}
@@ -93,7 +94,7 @@ export default function Services() {
           role="tabpanel"
           aria-label={active.title}
           onPointerMove={trackSheen}
-          className="glass glass-card glass-sheen reveal mt-8 grid gap-8 p-5 sm:p-8 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-12 lg:p-10"
+          className="glass liquid-panel glass-card glass-sheen reveal mt-8 grid gap-8 p-5 sm:p-8 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-12 lg:p-10"
         >
           <div className="sheet-in order-2 lg:order-1">
             <h3 className="large-title">{active.title}</h3>

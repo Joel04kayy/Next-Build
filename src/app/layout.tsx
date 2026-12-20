@@ -4,6 +4,7 @@ import './globals.css'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import Wallpaper from '@/components/Wallpaper'
+import LiquidCards from '@/components/LiquidCards'
 import ClientThemeProvider from '@/components/ClientThemeProvider'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <main>{children}</main>
             <Footer />
           </div>
+          <LiquidCards />
         </ClientThemeProvider>
       </body>
     </html>

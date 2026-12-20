@@ -40,12 +40,13 @@ src/
 │   ├── Segmented.tsx      # iOS style segmented control used by Services + Gallery
 │   ├── SectionHeader.tsx
 │   ├── Wallpaper.tsx      # Grid + aurora background
+│   ├── LiquidCards.tsx    # Adds liquid glass refraction to every .glass-card
 │   └── icons.tsx
 ├── contexts/ThemeContext.tsx
 └── lib/
     ├── builds.ts          # Every gallery build (specs, price, photo count)
     ├── reviews.ts         # Real customer reviews go here
-    ├── liquidGlass.ts     # Liquid glass refraction (SVG displacement map) for the nav + tabs
+    ├── liquidGlass.ts     # Liquid glass refraction (SVG displacement map) for nav, tabs and cards
     └── ui.ts              # Contact details + small shared helpers
 ```
 

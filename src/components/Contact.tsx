@@ -80,7 +80,7 @@ export default function Contact() {
         />
 
         <div className="mt-14 grid gap-5 lg:grid-cols-[1.4fr_1fr]">
-          <div className="glass glass-card reveal p-6 sm:p-9">
+          <div className="glass liquid-panel glass-card reveal p-6 sm:p-9">
             {status === 'sent' ? (
               <div className="sheet-in flex min-h-[440px] flex-col items-center justify-center text-center">
                 <span className="card-icon !h-16 !w-16 !rounded-full">
@@ -170,7 +170,7 @@ export default function Contact() {
                   {body}
                 </a>
               ) : (
-                <div key={item.title} className="glass glass-card reveal flex items-center gap-4 p-5">
+                <div key={item.title} className="glass glass-card lift reveal flex items-center gap-4 p-5">
                   {body}
                 </div>
               )

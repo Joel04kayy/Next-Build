@@ -44,8 +44,9 @@ export default function Gallery() {
           lead="A look at recent custom PCs and full setups. Tap any build for photos and the full parts list."
         />
 
-        <div className="reveal mt-12 flex justify-center">
+        <div className="mt-12 flex justify-center">
           <Segmented
+            className="reveal"
             label="Filter builds"
             items={visibleCategories.map((c) => ({ id: c.id, label: c.name }))}
             value={category}
@@ -58,15 +59,16 @@ export default function Gallery() {
 
         <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map((build) => (
-            <li key={build.id} className="reveal">
+            <li key={build.id}>
               <button
                 type="button"
                 onClick={() => setSelected(build)}
                 onPointerMove={trackSheen}
-                className="glass glass-card glass-sheen lift group flex h-full w-full flex-col overflow-hidden text-left"
+                className="glass liquid-panel glass-card glass-sheen lift reveal group flex h-full w-full flex-col overflow-hidden text-left"
                 aria-label={`${build.title}, ${build.price}. View details`}
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden">
+                {/* Photo sits inset inside the glass so the liquid rim shows all the way round */}
+                <div className="relative m-2 mb-0 aspect-[4/3] overflow-hidden rounded-[20px] shadow-[0_10px_30px_-12px_rgba(0,0,0,0.6)]">
                   <Image
                     src={build.image}
                     alt=""
@@ -110,7 +112,7 @@ export default function Gallery() {
         {/* CTA */}
         <div
           onPointerMove={trackSheen}
-          className="glass glass-card glass-sheen reveal mt-20 flex flex-col items-center px-6 py-14 text-center sm:py-16"
+          className="glass liquid-panel glass-card glass-sheen reveal mt-20 flex flex-col items-center px-6 py-14 text-center sm:py-16"
         >
           <h3 className="large-title max-w-2xl">Ready for a build of your own?</h3>
           <p className="lead mt-4 max-w-xl">

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 
-const GRID = 56
+const GRID = 40
 
 // Background for the whole site: a blueprint grid with a warm orange glow behind
 // it, plus a spotlight that lights up the grid under the cursor.

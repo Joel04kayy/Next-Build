@@ -26,7 +26,7 @@
   --tint-strong: #d97757;
   --separator: rgba(255, 255, 255, 0.1);
 
-  --glass-fill: linear-gradient(160deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.04) 60%, rgba(255, 255, 255, 0.06));
+  --glass-fill: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.025) 60%, rgba(255, 255, 255, 0.05));
   --glass-fill-hover: linear-gradient(160deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.06) 60%, rgba(255, 255, 255, 0.09));
   --glass-tint: linear-gradient(rgba(217, 119, 87, 0.035), rgba(217, 119, 87, 0.035));
   --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(255, 255, 255, 0.04), 0 1px 2px rgba(0, 0, 0, 0.2), 0 18px 50px -14px rgba(0, 0, 0, 0.55);
@@ -72,8 +72,8 @@
   --tint-strong: #c96442;
   --separator: rgba(31, 30, 29, 0.1);
 
-  --glass-fill: linear-gradient(160deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.34));
-  --glass-fill-hover: linear-gradient(160deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.5) 60%, rgba(255, 255, 255, 0.6));
+  --glass-fill: linear-gradient(160deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.16));
+  --glass-fill-hover: linear-gradient(160deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.28) 60%, rgba(255, 255, 255, 0.36));
   --glass-tint: linear-gradient(rgba(201, 100, 66, 0.035), rgba(201, 100, 66, 0.035));
   --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 2px rgba(60, 40, 25, 0.08), 0 18px 46px -16px rgba(60, 40, 25, 0.3);
   --glass-shadow-hover: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(255, 255, 255, 0.4), 0 2px 4px rgba(60, 40, 25, 0.08), 0 26px 56px -18px rgba(60, 40, 25, 0.34);
@@ -235,7 +235,7 @@ body {
     background-image:
       linear-gradient(var(--grid-line) 1px, transparent 1px),
       linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-    background-size: 56px 56px;
+    background-size: 40px 40px;
     background-position: 0 0;
     -webkit-mask-image: radial-gradient(110% 75% at 50% 0%, #000 25%, transparent 80%);
     mask-image: radial-gradient(110% 75% at 50% 0%, #000 25%, transparent 80%);
@@ -258,7 +258,7 @@ body {
       radial-gradient(closest-side, var(--grid-glow-fill), transparent),
       linear-gradient(var(--grid-glow) 1px, transparent 1px),
       linear-gradient(90deg, var(--grid-glow) 1px, transparent 1px);
-    background-size: 100% 100%, 56px 56px, 56px 56px;
+    background-size: 100% 100%, 40px 40px, 40px 40px;
     -webkit-mask-image: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, 0.5) 45%, transparent 100%);
     mask-image: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, 0.5) 45%, transparent 100%);
     opacity: 0;
@@ -317,6 +317,66 @@ body {
 }
 
 .glass-card { border-radius: var(--radius-card); }
+
+/*
+  Liquid glass cards: on Chromium every card bends the page behind its rim
+  (see LiquidCards.tsx), plus the same bright specular edge as the nav glass.
+*/
+.glass-card {
+  box-shadow:
+    inset 0 1px 1px -0.5px rgba(255, 255, 255, 0.55),
+    inset 0 -1px 1px -0.5px rgba(255, 255, 255, 0.18),
+    inset 0 0 24px -10px rgba(255, 255, 255, 0.14),
+    var(--glass-shadow);
+}
+
+:root[data-theme="light"] .glass-card {
+  box-shadow:
+    inset 0 1px 1px -0.5px #fff,
+    inset 0 -1px 1px -0.5px rgba(255, 255, 255, 0.6),
+    inset 0 0 24px -10px rgba(255, 255, 255, 0.7),
+    var(--glass-shadow);
+}
+
+html[data-liquid="refract"] .glass-card[style*="--lg-filter"] {
+  -webkit-backdrop-filter: var(--lg-filter) blur(1px) saturate(140%);
+  backdrop-filter: var(--lg-filter) blur(1px) saturate(140%);
+}
+
+/*
+  Feature panels (hero stats, service panel, build tiles, CTA, "Why Next
+  Build", contact form): clear liquid glass like the nav lens. Barely any
+  fill, bright rims, and almost no blur so the bend at the edge is visible.
+*/
+.liquid-panel {
+  background: var(--glass-tint), var(--liquid-fill);
+  box-shadow: var(--liquid-shadow);
+  -webkit-backdrop-filter: blur(4px) saturate(160%);
+  backdrop-filter: blur(4px) saturate(160%);
+}
+
+.liquid-panel::before { opacity: 0.9; }
+
+:root[data-theme="light"] .liquid-panel {
+  background: var(--glass-tint), linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.1));
+}
+
+html[data-liquid="refract"] .liquid-panel[style*="--lg-filter"] {
+  -webkit-backdrop-filter: var(--lg-filter) blur(1.5px) saturate(160%) brightness(1.04);
+  backdrop-filter: var(--lg-filter) blur(1.5px) saturate(160%) brightness(1.04);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .liquid-panel.lift:hover {
+    background: var(--glass-tint), var(--liquid-fill);
+    box-shadow: var(--liquid-shadow), 0 26px 60px -16px rgba(0, 0, 0, 0.45);
+  }
+}
+
+html[data-liquid="refract"] .glass-card.glass-frost[style*="--lg-filter"] {
+  -webkit-backdrop-filter: var(--lg-filter) blur(24px) saturate(170%);
+  backdrop-filter: var(--lg-filter) blur(24px) saturate(170%);
+}
 .glass-pill { border-radius: 999px; }
 
 /*
@@ -375,7 +435,10 @@ html[data-liquid="refract"] .liquid[style*="--lg-filter"] {
   .lift:hover {
     transform: translateY(-4px);
     background: var(--glass-tint), var(--glass-fill-hover);
-    box-shadow: var(--glass-shadow-hover);
+    box-shadow:
+      inset 0 1px 1px -0.5px rgba(255, 255, 255, 0.7),
+      inset 0 0 24px -10px rgba(255, 255, 255, 0.2),
+      var(--glass-shadow-hover);
   }
 }
 
@@ -439,6 +502,57 @@ html[data-liquid="refract"] .liquid[style*="--lg-filter"] {
   border-radius: 999px;
   color: var(--label);
 }
+
+/* ---------- Theme toggle ---------- */
+
+.theme-toggle {
+  isolation: isolate;
+  transition: transform var(--dur-bouncy) var(--spring-bouncy), color 0.3s var(--ease-out);
+}
+
+/* Glass bubble that fades in behind the icon on hover */
+.theme-toggle::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  z-index: -1;
+  border-radius: 999px;
+  background: var(--liquid-fill);
+  box-shadow: var(--liquid-shadow);
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.3s var(--ease-out), transform var(--dur-bouncy) var(--spring-bouncy);
+}
+
+.theme-icon {
+  position: absolute;
+  display: inline-flex;
+  transition: opacity 0.35s var(--ease-out), transform var(--dur-bouncy) var(--spring-bouncy);
+}
+
+/* Dark mode shows the sun (tap for light), light mode shows the moon */
+.theme-toggle[data-mode="dark"] .theme-icon-sun { opacity: 1; transform: rotate(0deg) scale(1); }
+.theme-toggle[data-mode="dark"] .theme-icon-moon { opacity: 0; transform: rotate(-90deg) scale(0.5); }
+.theme-toggle[data-mode="light"] .theme-icon-moon { opacity: 1; transform: rotate(0deg) scale(1); }
+.theme-toggle[data-mode="light"] .theme-icon-sun { opacity: 0; transform: rotate(90deg) scale(0.5); }
+
+@media (hover: hover) and (pointer: fine) {
+  .theme-toggle:hover { color: var(--tint); }
+  .theme-toggle:hover::before { opacity: 1; transform: scale(1); }
+  .theme-toggle[data-mode="dark"]:hover .theme-icon-sun { transform: rotate(45deg) scale(1.12); }
+  .theme-toggle[data-mode="light"]:hover .theme-icon-moon { transform: rotate(-18deg) scale(1.12); }
+}
+
+/* Theme switch: the new theme is revealed by a growing circle (see
+   ThemeContext), so turn off the browser's default cross-fade */
+html[data-theme-transition]::view-transition-old(root),
+html[data-theme-transition]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html[data-theme-transition]::view-transition-new(root) { z-index: 2; }
+html[data-theme-transition]::view-transition-old(root) { z-index: 1; }
 
 /* Buttons that sit on top of a photo stay white in both themes */
 .on-photo { color: #fff; }
@@ -680,8 +794,8 @@ html[data-scrolled="true"] .nav-shell { transform: scale(0.94) translateY(-4px);
   background: linear-gradient(to bottom, transparent 45%, rgba(31, 30, 29, 0.55) 72%, #1f1e1d 100%);
 }
 /* Hero stats: smoky glass in dark mode, frosted cream glass in light mode */
-:root:not([data-theme="light"]) .hero-stats { background: rgba(24, 22, 20, 0.55); }
-:root[data-theme="light"] .hero-stats { background: rgba(250, 249, 245, 0.72); }
+:root:not([data-theme="light"]) .hero-stats { background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)), rgba(24, 22, 20, 0.3); }
+:root[data-theme="light"] .hero-stats { background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.3)); }
 
 :root[data-theme="light"] .hero-fade {
   background: linear-gradient(to bottom, transparent 50%, rgba(214, 211, 204, 0.5) 75%, #f4f3ee 100%);

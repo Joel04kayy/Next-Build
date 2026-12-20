@@ -51,7 +51,7 @@ export default function About() {
             </div>
           </div>
 
-          <div onPointerMove={trackSheen} className="glass glass-card glass-sheen reveal p-7 sm:p-10">
+          <div onPointerMove={trackSheen} className="glass liquid-panel glass-card glass-sheen reveal p-7 sm:p-10">
             <div className="liquid mx-auto flex h-20 w-20 items-center justify-center rounded-[24px]">
               <Image
                 src="/images/logos/Next Build Mini Logo.png"
